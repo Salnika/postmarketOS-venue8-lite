@@ -1,0 +1,6 @@
+#!/bin/sh
+set -u
+
+if command -v gsettings >/dev/null 2>&1; then
+	gsettings set org.gnome.desktop.interface enable-animations false || true
+fi

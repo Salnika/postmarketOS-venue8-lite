@@ -1,0 +1,4 @@
+services:
+  pmbootstrap:
+    volumes:
+      - /dev:/dev

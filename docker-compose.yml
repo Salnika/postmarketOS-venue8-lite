@@ -1,0 +1,22 @@
+services:
+  pmbootstrap:
+    build:
+      context: .
+      dockerfile: Dockerfile.pmbootstrap
+    container_name: venue8-pmbootstrap
+    privileged: true
+    working_dir: /work/pmaports
+    volumes:
+      - ./src/pmaports-venue8:/work/pmaports
+      - ./out:/work/out
+      - pmbootstrap-work-venue8:/home/builder/.local/var/pmbootstrap
+      - pmbootstrap-cache-venue8:/home/builder/.cache
+    environment:
+      - PATH=/home/builder/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - XDG_CONFIG_HOME=/home/builder/.local/var/pmbootstrap/config
+    stdin_open: true
+    tty: true
+
+volumes:
+  pmbootstrap-work-venue8:
+  pmbootstrap-cache-venue8:

@@ -1,0 +1,55 @@
+#!/bin/sh
+set -u
+
+OUT="${1:-venue8-hardware-info.txt}"
+
+{
+	echo "=== OS ==="
+	cat /etc/os-release 2>/dev/null || true
+
+	echo
+	echo "=== Kernel ==="
+	uname -a 2>/dev/null || true
+
+	echo
+	echo "=== CPU ==="
+	grep 'model name' /proc/cpuinfo 2>/dev/null | head -1 || true
+
+	echo
+	echo "=== EFI ==="
+	cat /sys/firmware/efi/fw_platform_size 2>/dev/null || echo "no EFI info"
+
+	echo
+	echo "=== Memory ==="
+	free -h 2>/dev/null || true
+
+	echo
+	echo "=== Block devices ==="
+	lsblk 2>/dev/null || true
+
+	echo
+	echo "=== PCI ==="
+	lspci -nn 2>/dev/null || true
+
+	echo
+	echo "=== USB ==="
+	lsusb 2>/dev/null || true
+
+	echo
+	echo "=== APK relevant packages ==="
+	apk info 2>/dev/null | grep -E 'oem|intel|firmware|phosh|squeekboard|mesa|pipewire|wireplumber|zram' || true
+
+	echo
+	echo "=== Deviceinfo ==="
+	cat /etc/deviceinfo 2>/dev/null || true
+
+	echo
+	echo "=== Venue8 reference deviceinfo ==="
+	cat /usr/share/venue8pro/deviceinfo.reference 2>/dev/null || true
+
+	echo
+	echo "=== Dmesg relevant ==="
+	dmesg 2>/dev/null | grep -Ei 'i915|baytrail|byt|firmware|touch|goodix|silead|elan|wifi|bluetooth|audio|sst|drm|kms' || true
+} > "$OUT"
+
+echo "Wrote $OUT"

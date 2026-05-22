@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+cat <<'EOF'
+Dell Venue 8 Pro custom files installed.
+
+After first boot, run:
+  venue8-healthcheck
+  venue8-collect-info /tmp/venue8-hardware-info.txt
+
+Then copy the collected output into docs/hardware-inventory.md.
+EOF

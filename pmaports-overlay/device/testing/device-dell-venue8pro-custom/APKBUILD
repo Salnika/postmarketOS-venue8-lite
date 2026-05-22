@@ -1,0 +1,98 @@
+# Maintainer: Alex Matic <salnikoff.a@gmail.com>
+maintainer="Alex Matic <salnikoff.a@gmail.com>"
+pkgname=device-dell-venue8pro-custom
+pkgver=0.1
+pkgrel=0
+pkgdesc="Dell Venue 8 Pro custom configuration for postmarketOS"
+url="https://postmarketos.org"
+arch="x86_64"
+license="MIT"
+options="!check !archcheck"
+depends="
+	alsa-utils
+	brightnessctl
+	device-generic-x86_64
+	device-generic-x86_64-intel
+	evtest
+	iio-sensor-proxy
+	iproute2
+	iwd
+	libinput
+	linux-firmware-i915
+	mesa-dri-gallium
+	mesa-egl
+	mesa-gles
+	networkmanager
+	oem-intel
+	pciutils
+	pipewire
+	postmarketos-ui-phosh
+	procps
+	squeekboard
+	usbutils
+	util-linux
+	wireplumber
+	zram-init
+"
+install="$pkgname.post-install"
+source="
+	deviceinfo
+	README.md
+	files/etc/sysctl.d/99-venue8pro.conf
+	files/etc/modprobe.d/venue8pro.conf
+	files/etc/profile.d/venue8pro.sh
+	files/usr/bin/venue8-healthcheck
+	files/usr/bin/venue8-collect-info
+	files/usr/bin/venue8-apply-user-settings
+	files/usr/share/squeekboard/keyboards/fr-tablet.yaml
+	files/usr/share/squeekboard/keyboards/terminal-tablet.yaml
+"
+
+package() {
+	local files="$startdir/files"
+
+	# Keep the reference deviceinfo versioned without replacing generic-x86_64's
+	# /etc/deviceinfo when this package is added via pmbootstrap install --add.
+	install -Dm644 "$startdir/deviceinfo" \
+		"$pkgdir/usr/share/venue8pro/deviceinfo.reference"
+
+	install -Dm644 "$files/etc/sysctl.d/99-venue8pro.conf" \
+		"$pkgdir/etc/sysctl.d/99-venue8pro.conf"
+
+	install -Dm644 "$files/etc/modprobe.d/venue8pro.conf" \
+		"$pkgdir/etc/modprobe.d/venue8pro.conf"
+
+	install -Dm644 "$files/etc/profile.d/venue8pro.sh" \
+		"$pkgdir/etc/profile.d/venue8pro.sh"
+
+	install -Dm755 "$files/usr/bin/venue8-healthcheck" \
+		"$pkgdir/usr/bin/venue8-healthcheck"
+
+	install -Dm755 "$files/usr/bin/venue8-collect-info" \
+		"$pkgdir/usr/bin/venue8-collect-info"
+
+	install -Dm755 "$files/usr/bin/venue8-apply-user-settings" \
+		"$pkgdir/usr/bin/venue8-apply-user-settings"
+
+	install -Dm644 "$files/usr/share/squeekboard/keyboards/fr-tablet.yaml" \
+		"$pkgdir/usr/share/squeekboard/keyboards/fr-tablet.yaml"
+
+	install -Dm644 "$files/usr/share/squeekboard/keyboards/terminal-tablet.yaml" \
+		"$pkgdir/usr/share/squeekboard/keyboards/terminal/terminal-tablet.yaml"
+
+	install -Dm644 "$startdir/README.md" \
+		"$pkgdir/usr/share/venue8pro/README.md"
+}
+
+sha512sums="
+0d0b20b11ae3f04648ee158e8d7c25cbb93eba902d0657c991959852f58b29d0401ab054853f8b26094fb1718dcabb2d8508ade4bb18e57a73c938c9f58de3b8  deviceinfo
+f9b414f5ebe207c90e335f469b3765b5c7711476ef19642190f1f4e9a36410b4f13140b486cecc355e15ef87beef54d740f28db3e144ddd82104689db4be4731  README.md
+e4920bbcd03df01d2ecab9f369d126776cd587fea90e637a98548011b4868a4b5aee26d57e6c179e6d42e7d9535f1a1d2d3700bd63af87a31f168214d99164b8  99-venue8pro.conf
+31d9c6078149c9647a8b4a9940e49966213ad13128e0ef4a6dfba89e3d3bd9cbdab562dec4e186139e2c716f4b2253878c9de8fc6af22c17805c37ba713a1edb  venue8pro.conf
+c855a9cfbfc39639610cbbcf068903821223c3c72b1b23f5905b37768e5f5e76a132deb01f39d04c82a6a63fe554ec9885eec912c41124adcda045f902652f4a  venue8pro.sh
+487f26165c3d20eadc2de44305c1471c140c972a4f95f4659fb5bdc1f335ab6cdf86e6a85ab5359068b3daa8caf5ec6c7e6f6231d1f3b16fe0c5cbe2c99b961f  venue8-healthcheck
+c01f85dc28d7551294fb7a69dcde0da464b0a6786e1ecae1727a62538b95d6c71e92cd0498e6c41b3ded9fe219967e553604ac89d500a35cc00f7382c622aeb0  venue8-collect-info
+40d9e6566cd3b6daf4f2caac1c64bac155784e1f0884962e8eafec7f0f4082552d902717a94b78d8d1b4f1003d4ad64bec7bf8da287208fd7f9439068098a117  venue8-apply-user-settings
+e412293c9e8be63b9724bba83e3976d563fe6c2aaa9fbe7a9853f21695d2daa9891ee6ab00251e60599f5a5d64fa017d77db0b7ffe0fa5b3d934d7eb4756ada9  fr-tablet.yaml
+50fc798938b830535c1b7fcd95ea0fe64ff70bcc07e9f5069eef8d65ca72b99731e9b09e9643c710cd5855dc51260a796c808c8ad3c0d33b731bb5fff643df50  terminal-tablet.yaml
+"

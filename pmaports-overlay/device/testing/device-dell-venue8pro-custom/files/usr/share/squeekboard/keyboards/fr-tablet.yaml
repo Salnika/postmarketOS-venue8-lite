@@ -1,0 +1,99 @@
+outlines:
+    default: { width: 44, height: 52 }
+    wide: { width: 64, height: 52 }
+    space: { width: 160, height: 52 }
+    action: { width: 58, height: 52 }
+
+views:
+    base:
+        - "a z e r t y u i o p"
+        - "q s d f g h j k l m"
+        - "Shift_L w x c v b n apostrophe BackSpace"
+        - "show_numbers comma space period Return"
+    numbers:
+        - "1 2 3 4 5 6 7 8 9 0"
+        - "at euro dash underscore slash backslash colon semicolon"
+        - "show_letters agrave eacute egrave ccedilla asterisk parenleft parenright BackSpace"
+        - "show_letters comma space period Return"
+
+buttons:
+    Shift_L:
+        outline: action
+        icon: "key-shift-symbolic"
+        action:
+            lock_view: "base"
+    BackSpace:
+        outline: action
+        icon: "edit-clear-symbolic"
+        action: erase
+    Return:
+        outline: action
+        icon: "key-enter-symbolic"
+        keysym: "Return"
+    show_numbers:
+        outline: action
+        label: "?123"
+        action:
+            set_view: "numbers"
+    show_letters:
+        outline: action
+        label: "ABC"
+        action:
+            set_view: "base"
+    space:
+        outline: space
+        text: " "
+    comma:
+        label: ","
+        text: ","
+    period:
+        label: "."
+        text: "."
+    apostrophe:
+        label: "'"
+        text: "'"
+    at:
+        label: "@"
+        text: "@"
+    euro:
+        label: "€"
+        text: "€"
+    dash:
+        label: "-"
+        text: "-"
+    underscore:
+        label: "_"
+        text: "_"
+    slash:
+        label: "/"
+        text: "/"
+    backslash:
+        label: "\\"
+        text: "\\"
+    colon:
+        label: ":"
+        text: ":"
+    semicolon:
+        label: ";"
+        text: ";"
+    agrave:
+        label: "à"
+        text: "à"
+    eacute:
+        label: "é"
+        text: "é"
+    egrave:
+        label: "è"
+        text: "è"
+    ccedilla:
+        label: "ç"
+        text: "ç"
+    asterisk:
+        label: "*"
+        text: "*"
+    parenleft:
+        label: "("
+        text: "("
+    parenright:
+        label: ")"
+        text: ")"

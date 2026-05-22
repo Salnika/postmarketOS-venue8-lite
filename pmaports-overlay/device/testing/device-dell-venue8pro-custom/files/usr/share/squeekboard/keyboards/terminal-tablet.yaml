@@ -1,0 +1,120 @@
+outlines:
+    default: { width: 42, height: 50 }
+    wide: { width: 64, height: 50 }
+    space: { width: 138, height: 50 }
+    action: { width: 56, height: 50 }
+
+views:
+    base:
+        - "Esc Tab slash backslash pipe tilde dash underscore"
+        - "q w e r t y u i o p"
+        - "a s d f g h j k l colon"
+        - "Ctrl z x c v b n m BackSpace"
+        - "show_numbers Left Down Up Right space Return"
+    numbers:
+        - "Esc Tab 1 2 3 4 5 6 7 8 9 0"
+        - "slash backslash pipe tilde dash underscore period colon semicolon"
+        - "at dollar hash amp asterisk parenleft parenright bracketleft bracketright"
+        - "show_letters Left Down Up Right space Return BackSpace"
+
+buttons:
+    Esc:
+        outline: action
+        keysym: "Escape"
+    Tab:
+        outline: action
+        keysym: "Tab"
+    Ctrl:
+        outline: action
+        modifier: "Control"
+    BackSpace:
+        outline: action
+        icon: "edit-clear-symbolic"
+        action: erase
+    Return:
+        outline: action
+        icon: "key-enter-symbolic"
+        keysym: "Return"
+    show_numbers:
+        outline: action
+        label: "?123"
+        action:
+            set_view: "numbers"
+    show_letters:
+        outline: action
+        label: "ABC"
+        action:
+            set_view: "base"
+    space:
+        outline: space
+        text: " "
+    Left:
+        outline: action
+        label: "Left"
+        keysym: "Left"
+    Down:
+        outline: action
+        label: "Down"
+        keysym: "Down"
+    Up:
+        outline: action
+        label: "Up"
+        keysym: "Up"
+    Right:
+        outline: action
+        label: "Right"
+        keysym: "Right"
+    slash:
+        label: "/"
+        text: "/"
+    backslash:
+        label: "\\"
+        text: "\\"
+    pipe:
+        label: "|"
+        text: "|"
+    tilde:
+        label: "~"
+        text: "~"
+    dash:
+        label: "-"
+        text: "-"
+    underscore:
+        label: "_"
+        text: "_"
+    period:
+        label: "."
+        text: "."
+    colon:
+        label: ":"
+        text: ":"
+    semicolon:
+        label: ";"
+        text: ";"
+    at:
+        label: "@"
+        text: "@"
+    dollar:
+        label: "$"
+        text: "$"
+    hash:
+        label: "#"
+        text: "#"
+    amp:
+        label: "&"
+        text: "&"
+    asterisk:
+        label: "*"
+        text: "*"
+    parenleft:
+        label: "("
+        text: "("
+    parenright:
+        label: ")"
+        text: ")"
+    bracketleft:
+        label: "["
+        text: "["
+    bracketright:
+        label: "]"
+        text: "]"

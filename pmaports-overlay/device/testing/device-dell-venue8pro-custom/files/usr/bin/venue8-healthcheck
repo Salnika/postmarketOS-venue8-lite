@@ -1,0 +1,43 @@
+#!/bin/sh
+set -u
+
+section() {
+	printf '\n=== %s ===\n' "$1"
+}
+
+run() {
+	"$@" 2>/dev/null || true
+}
+
+section "CPU"
+run sh -c "grep 'model name' /proc/cpuinfo | head -1"
+
+section "RAM"
+run free -h
+
+section "EFI"
+if [ -r /sys/firmware/efi/fw_platform_size ]; then
+	cat /sys/firmware/efi/fw_platform_size
+else
+	echo "no EFI info"
+fi
+
+section "GPU / DRM"
+run sh -c "dmesg | grep -Ei 'i915|drm|kms' | tail -40"
+
+section "Touch devices"
+run sh -c "libinput list-devices | grep -Ei 'touch|tablet|screen' -A8"
+
+section "Network"
+run ip link
+run nmcli device
+
+section "Audio"
+run wpctl status
+run aplay -l
+
+section "Sensors"
+run timeout 3 monitor-sensor
+
+section "zram"
+run zramctl
